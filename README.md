@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Simple Quiz App
+
+A lightweight quiz app built with Next.js (App Router) and React.
+
+## Features
+
+- Start button to begin the quiz
+- Randomized question order on each start
+- Answer feedback with button colors (`btn-correct` / `btn-wrong`)
+- Next button appears after answering
+- Final score shown at the end (example: `You finished the quiz 2/2`)
+
+## Tech Stack
+
+- Next.js 16
+- React 19
+- Plain CSS in `app/globals.css`
+
+## Project Structure
+
+- `app/page.js` — main quiz UI and state logic
+- `app/questions.js` — question data and `ShuffledQuestions()` helper
+- `app/globals.css` — global styles and quiz classes
 
 ## Getting Started
 
-First, run the development server:
+### 1) Install dependencies
+
+```bash
+npm install
+```
+
+### 2) Run in development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — start development server
+- `npm run build` — create production build
+- `npm run start` — start production server
+- `npm run lint` — run ESLint
 
-## Learn More
+## How to Add or Edit Questions
 
-To learn more about Next.js, take a look at the following resources:
+Update the array in `app/questions.js`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```js
+const questions = [
+	{
+		question: "1+1",
+		options: [
+			{ text: "1", correct: false },
+			{ text: "2", correct: true },
+			{ text: "3", correct: false },
+			{ text: "4", correct: false },
+		],
+	},
+];
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Each question needs:
 
-## Deploy on Vercel
+- `question` (string)
+- `options` (array of choices)
+- each option must include `text` and `correct` (boolean)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Shuffling uses `ShuffledQuestions()` in `app/questions.js`.
+- Score resets each time the quiz starts.
